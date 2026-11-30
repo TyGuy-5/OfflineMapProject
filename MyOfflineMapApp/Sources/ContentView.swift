@@ -7,6 +7,8 @@ import UIKit
 struct ContentView: View {
     @StateObject var viewModel: NavigationViewModel
     @State private var showAttributionAlert = false
+    @State private var visibleMapBounds: MLNCoordinateBounds? = nil
+    @State private var showPreviewHud: Bool = true
 
     public init(viewModel: NavigationViewModel? = nil) {
         _viewModel = StateObject(wrappedValue: viewModel ?? NavigationViewModel())
@@ -48,6 +50,25 @@ struct ContentView: View {
     var isVoiceMuted: Bool {
         get { viewModel.isVoiceMuted }
         nonmutating set { viewModel.isVoiceMuted = newValue }
+    }
+    var originPlace: SearchResult? {
+        get { viewModel.originPlace }
+        nonmutating set { viewModel.originPlace = newValue }
+    }
+    var originText: String {
+        get { viewModel.originText }
+        nonmutating set { viewModel.originText = newValue }
+    }
+    var activeSearchField: SearchFieldFocus {
+        get { viewModel.activeSearchField }
+        nonmutating set { viewModel.activeSearchField = newValue }
+    }
+    var resolvedOriginCoordinate: CLLocationCoordinate2D {
+        viewModel.resolvedOriginCoordinate
+    }
+    var isTrailsEnabled: Bool {
+        get { viewModel.isTrailsEnabled }
+        nonmutating set { viewModel.isTrailsEnabled = newValue }
     }
     var destinationText: String {
         get { viewModel.destinationText }
@@ -285,6 +306,14 @@ struct ContentView: View {
                 simulatedHeading: viewModel.simulatedHeading,
                 isNavigating: viewModel.isNavigating,
                 mapStyleName: "standard",
+                originCoordinate: viewModel.originPlace.map { CLLocationCoordinate2D(latitude: $0.lat, longitude: $0.lon) },
+                originTitle: viewModel.originText,
+                showTrails: viewModel.isTrailsEnabled,
+                downloadedTrailURLs: viewModel.trailManager.allTrailGeoJSONURLs(),
+                activeGPXTrack: viewModel.activeTrailTrack,
+                onVisibleBoundsChanged: { bounds in
+                    self.visibleMapBounds = bounds
+                },
                 onMapTap: {
                     if appMode == .searchList {
                         dismissSearch()
@@ -306,6 +335,40 @@ struct ContentView: View {
                     if isNavigating {
                         navigationTopBanner
                             .transition(.move(edge: .top).combined(with: .opacity))
+                    } else if viewModel.activeTrailTrack != nil {
+                        TrailNavigationHUD(navigator: viewModel.trailNavigator) {
+                            viewModel.stopTrailNavigation()
+                        }
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                    } else if appMode == .routePreview {
+                        VStack(spacing: 8) {
+                            DirectionsBarView(
+                                originText: $viewModel.originText,
+                                destinationText: $viewModel.destinationText,
+                                originDisplayName: viewModel.originPlace?.name ?? "Current Location",
+                                isOriginCurrentLocation: viewModel.isOriginCurrentLocation,
+                                onSwap: { viewModel.swapOriginAndDestination() },
+                                onResetOrigin: { viewModel.resetOriginToCurrentLocation() },
+                                onOriginCommit: {
+                                    viewModel.activeSearchField = .origin
+                                    viewModel.handleQueryChange(viewModel.originText)
+                                },
+                                onDestinationCommit: {
+                                    viewModel.activeSearchField = .destination
+                                    viewModel.handleQueryChange(viewModel.destinationText)
+                                }
+                            )
+                            if viewModel.isRemoteOrigin && showPreviewHud {
+                                RoutePreviewHUD(
+                                    originName: viewModel.originPlace?.name ?? "Custom Origin",
+                                    onNavigateToStart: { startNavigation() },
+                                    onDismiss: { showPreviewHud = false }
+                                )
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.top, 4)
+                        .transition(.move(edge: .top).combined(with: .opacity))
                     } else {
                         topSearchHeader
                             .transition(.move(edge: .top).combined(with: .opacity))
@@ -331,6 +394,24 @@ struct ContentView: View {
             if let details = routeDetails {
                 NavigationStepsSheet(routeDetails: details, currentStepIndex: currentStepIndex, useMetric: useMetric)
             }
+        }
+        .sheet(isPresented: $viewModel.showRegionalTrailsSheet) {
+            RegionalTrailsSheet(
+                visibleBounds: visibleMapBounds,
+                downloader: viewModel.regionalDownloader,
+                onTrailsUpdated: { _ in
+                    viewModel.trailManager.rescan()
+                }
+            )
+        }
+        .sheet(isPresented: $viewModel.showTrailListSheet) {
+            TrailListView(
+                trailManager: viewModel.trailManager,
+                selectedTrail: viewModel.activeTrailTrack,
+                onSelectTrail: { track in
+                    viewModel.startTrailNavigation(track: track)
+                }
+            )
         }
         .task {
             checkMapDataMissing()
@@ -560,6 +641,32 @@ struct ContentView: View {
     private var searchResultsDropdown: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
+                if viewModel.activeSearchField == .origin {
+                    Button(action: {
+                        viewModel.resetOriginToCurrentLocation()
+                        dismissSearch()
+                    }) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "location.fill")
+                                .font(.title3)
+                                .foregroundColor(.blue)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Current Location")
+                                    .font(.body.weight(.semibold))
+                                    .foregroundColor(.primary)
+                                Text("Use current GPS position as starting point")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                            Spacer()
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                    }
+                    Divider().padding(.leading, 44)
+                }
+
                 ForEach(searchResults.indices, id: \.self) { index in
                     let result = searchResults[index]
                     Button(action: {
@@ -601,15 +708,30 @@ struct ContentView: View {
     // MARK: - 5. Bottom Controls Area (Mode Sensitive)
     @ViewBuilder
     private var bottomControlsArea: some View {
-        switch appMode {
-        case .explore, .searchList:
-            exploreBottomBar
-        case .placeDetail:
-            placeDetailCard
-        case .routePreview:
-            routePreviewCard
-        case .navigation:
-            activeNavigationControls
+        if let activeTrack = viewModel.activeTrailTrack {
+            VStack(spacing: 8) {
+                ElevationProfileView(
+                    points: activeTrack.points,
+                    userProgressDistance: viewModel.trailNavigator.currentProgress?.distanceTraversed ?? 0.0
+                )
+                .frame(height: 120)
+                .background(Color(.systemBackground))
+                .cornerRadius(16)
+                .shadow(color: Color.black.opacity(0.15), radius: 6)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
+            }
+        } else {
+            switch appMode {
+            case .explore, .searchList:
+                exploreBottomBar
+            case .placeDetail:
+                placeDetailCard
+            case .routePreview:
+                routePreviewCard
+            case .navigation:
+                activeNavigationControls
+            }
         }
     }
 
@@ -632,8 +754,47 @@ struct ContentView: View {
                 }
                 Spacer()
 
-                // Map Control Buttons (Recenter, Zoom, Unit toggle)
+                // Map Control Buttons (Recenter, Zoom, Unit toggle, Trails)
                 VStack(spacing: 8) {
+                    // Trails & GPX Manager Sheet Button
+                    Button(action: {
+                        viewModel.showTrailListSheet = true
+                    }) {
+                        Image(systemName: "figure.hiking")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(.orange)
+                            .frame(width: 44, height: 44)
+                            .background(Color(.systemBackground))
+                            .clipShape(Circle())
+                            .shadow(color: Color.black.opacity(0.15), radius: 4)
+                    }
+
+                    // Download Trails Here (Overpass) Button
+                    Button(action: {
+                        viewModel.showRegionalTrailsSheet = true
+                    }) {
+                        Image(systemName: "arrow.down.to.line.circle.fill")
+                            .font(.system(size: 18))
+                            .foregroundColor(.teal)
+                            .frame(width: 44, height: 44)
+                            .background(Color(.systemBackground))
+                            .clipShape(Circle())
+                            .shadow(color: Color.black.opacity(0.15), radius: 4)
+                    }
+
+                    // Basemap Trails Restyle Toggle
+                    Button(action: {
+                        viewModel.isTrailsEnabled.toggle()
+                    }) {
+                        Image(systemName: viewModel.isTrailsEnabled ? "point.topleft.down.curvedto.point.bottomright.up" : "map")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundColor(viewModel.isTrailsEnabled ? .orange : .secondary)
+                            .frame(width: 44, height: 44)
+                            .background(Color(.systemBackground))
+                            .clipShape(Circle())
+                            .shadow(color: Color.black.opacity(0.15), radius: 4)
+                    }
+
                     Button(action: {
                         recenterOnUser()
                     }) {

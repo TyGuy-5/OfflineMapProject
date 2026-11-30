@@ -4,6 +4,7 @@ import UIKit
 
 @MainActor
 public final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
+    public static let shared = LocationManager()
     private let manager = CLLocationManager()
 
     @Published public var location: CLLocation?
@@ -74,6 +75,12 @@ public final class LocationManager: NSObject, ObservableObject, CLLocationManage
             self.manager.showsBackgroundLocationIndicator = active
         }
         self.manager.pausesLocationUpdatesAutomatically = !active
+    }
+
+    /// Switches activity type to `.fitness` during trail navigation so position updates
+    /// do not snap to paved roads, or cleanly restores `.automotiveNavigation` when stopped.
+    public func setTrailNavigationActive(_ active: Bool) {
+        manager.activityType = active ? .fitness : .automotiveNavigation
     }
 
     public func requestPreciseLocation() {

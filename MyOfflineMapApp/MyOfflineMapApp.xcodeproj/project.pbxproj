@@ -8,41 +8,52 @@
 
 /* Begin PBXBuildFile section */
 		00FD4F2D00CECB39E34C44DA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 57C61E553A49403BD1A43EC9 /* Assets.xcassets */; };
+		1479A827D2E6590A1F030DB1 /* GPXParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F14064440AB8B569A5196E /* GPXParser.swift */; };
+		19FE13B675E4D577C9EDA925 /* ElevationProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C693D85E215A6E4BB2F6569D /* ElevationProfileView.swift */; };
+		1DAA072AEAFC0B709D0E589C /* Tier4_RealWorldWorkloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829BFAAB27B83ACD69017C90 /* Tier4_RealWorldWorkloadTests.swift */; };
+		1F354B9B7E3A3E0CB1B94274 /* TrailNavigationHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = 738E52AF8323B7E23DD2589A /* TrailNavigationHUD.swift */; };
 		227D6C3FB9CBF6541AB99CBD /* SearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5410B8020863F00899978A0 /* SearchService.swift */; };
+		23C51F4A9CBE827731D32D19 /* DirectionsBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F95FC02A45A0949367E5012 /* DirectionsBarView.swift */; };
+		24EFDA78593125681C16E082 /* RouteEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79BA0ED0048BBBFCA72CD387 /* RouteEndpoint.swift */; };
+		2AD8926CC8996408268735C0 /* RegionalTrailDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2E3E37F4B02E9E59E2B2A4 /* RegionalTrailDownloader.swift */; };
 		2F4DC20C91535CE53980994D /* style.json in Resources */ = {isa = PBXBuildFile; fileRef = 74D8DE2C6F784D142BCFE0B7 /* style.json */; };
+		31E3DA3E7D79409C52A23DB0 /* Tier1_FeatureCoverageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F82704F2A0E229D8F7C062 /* Tier1_FeatureCoverageTests.swift */; };
 		33828416CEAAC403B47DF2AC /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 5521EE1424ECB62E9950DBC7 /* THIRD_PARTY_NOTICES.md */; };
+		3C653AEB143EEA555F6FD295 /* TrailNavigatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A246997111795BE8E9E79511 /* TrailNavigatorTests.swift */; };
 		3D04CF037DA1F52D649FC8DC /* OfflineDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1805091007FB4DC4E1C3AD36 /* OfflineDataManager.swift */; };
 		41576E9F8605CBD6EEC52704 /* Valhalla in Frameworks */ = {isa = PBXBuildFile; productRef = DF695E2799927027B092EC11 /* Valhalla */; };
+		4F4FD7278AF000C489CB915C /* Tier2_BoundaryCornerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1728D0BE019AC3D949BC63EF /* Tier2_BoundaryCornerTests.swift */; };
+		5220ED61197396A6521F5BCC /* GPXParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01ED0AA511BFA10DFD6247E2 /* GPXParserTests.swift */; };
 		58F7A1FB3ACB538936C8E39C /* MyOfflineMapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73B6400BE26C024B3A94B1B /* MyOfflineMapApp.swift */; };
+		5DA4E7C4D8B4837ED3E446B2 /* Tier5_AdversarialHardeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8061DC75B4A9A171F024C9 /* Tier5_AdversarialHardeningTests.swift */; };
 		5F13620587CDA7807A9A21EE /* RemediationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AF1F83F8468EDA4EA0B062 /* RemediationTests.swift */; };
+		625001CA43540C0553F08591 /* TrailAudioAlertService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D822BF375AB366D2D5651C4B /* TrailAudioAlertService.swift */; };
+		64590052A436E995310B6A23 /* GPXModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE7902DB714BC66F23519C7 /* GPXModels.swift */; };
 		64D453D025D733B298A3C7A9 /* MyOfflineMapAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00E630BBAC19EC3EE7B49C /* MyOfflineMapAppTests.swift */; };
 		6BD11416C3364D4517CD29EA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 6904B7A77BBDB455A0AABC52 /* PrivacyInfo.xcprivacy */; };
+		719B88965876DD3C51B45E0D /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6435AB3DC1019A7443C49953 /* MockURLProtocol.swift */; };
+		7313D48097AA5F2B48C24D67 /* MockAudioAlertSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D384A5D1B061EFB6637EDD54 /* MockAudioAlertSpy.swift */; };
+		99C10A26C211A0BD6FAE6B4F /* GeoJSONConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE55BED76BD8801A9896B7C9 /* GeoJSONConverter.swift */; };
+		A0EC39E2F3CD4099AEE14126 /* TrailTestFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C88DC9B97FB3B7C9DEAA7C /* TrailTestFixtures.swift */; };
+		AA0363B7B1706D43C37A27BB /* LocationSequenceBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 722C4CF63EBF1F0DB8EA0E43 /* LocationSequenceBuilder.swift */; };
+		AA16D50E7B667575769B7CE2 /* TrailManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DF6D268BA8110CABAEE19A /* TrailManager.swift */; };
 		B0A565CD5585E55547C33037 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C1C59C7C8FB5E65096D971 /* MapView.swift */; };
+		B41847EC0417AD30EF458CC7 /* TrailOverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10BCA955121E14F2B7245EB7 /* TrailOverlayManager.swift */; };
 		B832C3190B861273E29C1031 /* NavigationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 153ED26CBF26AD10CFB12A55 /* NavigationViewModel.swift */; };
 		B964D7962C2E3437D1A08087 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 186CAEA7EEF1766A5DA7B0C3 /* LocationManager.swift */; };
+		C26FCAF5AE5E0C2CBEAD726B /* Tier3_CrossFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566391CD582EC01A790D0BD8 /* Tier3_CrossFeatureTests.swift */; };
 		C63EB958E98FF723F2C61DD6 /* RoutingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20EA830837D02B303BC7AAB0 /* RoutingService.swift */; };
 		D12495ED9DB56D2E2AE35750 /* SQLite in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0C3B1C3E72782F28DF3D3C /* SQLite */; };
+		D3C54AC2558D0314808A5FD9 /* RoutePlanningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FF0A5D5E4D203333459E5F /* RoutePlanningTests.swift */; };
 		D9B0930F7D6FC8EF1DC0166E /* ValhallaModels in Frameworks */ = {isa = PBXBuildFile; productRef = 20A7CB20D08E90F147C1880B /* ValhallaModels */; };
+		DDB35F73AEB4645F45A88C6F /* TrailDownloaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A5A3832226A84270EC83643 /* TrailDownloaderTests.swift */; };
 		DDC463558DD7F23B558EADA5 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = 86E98EC3D5984F96263D8C08 /* MapLibre */; };
+		E8C5E39C8824FCE3137F917D /* TrailListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3D573D379FEE415B52D16E /* TrailListView.swift */; };
+		E9923609168138DF1F1C1FFE /* TrailNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F163109A1C24CE1A1800940E /* TrailNavigator.swift */; };
+		F104C0F7B9E670CCBE2AA828 /* RoutePreviewHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B63034CD6DEF9367268DC9 /* RoutePreviewHUD.swift */; };
+		F92F07840484410625902C08 /* RegionalTrailsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF23ED969788CF6C00FFB1D /* RegionalTrailsSheet.swift */; };
 		F9A814DC7EBED70C4FD2FCC2 /* valhalla.json in Resources */ = {isa = PBXBuildFile; fileRef = 3636A0804871279E5E42232D /* valhalla.json */; };
 		FE2B65D4BD569E3144DB115C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F786A07CFD41403368A3F6B6 /* ContentView.swift */; };
-		M2BF0001 /* GeoJSONConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = M2FR0001 /* GeoJSONConverter.swift */; };
-		M2BF0002 /* RegionalTrailDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = M2FR0002 /* RegionalTrailDownloader.swift */; };
-		M2BF0003 /* TrailOverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = M2FR0003 /* TrailOverlayManager.swift */; };
-		M2BF0004 /* RegionalTrailsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = M2FR0004 /* RegionalTrailsSheet.swift */; };
-		M2BF0005 /* TrailDownloaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = M2FR0005 /* TrailDownloaderTests.swift */; };
-		M1BF0001 /* RouteEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1FR0001 /* RouteEndpoint.swift */; };
-		M1BF0002 /* RoutePreviewHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1FR0002 /* RoutePreviewHUD.swift */; };
-		M1BF0003 /* DirectionsBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1FR0003 /* DirectionsBarView.swift */; };
-		M1BF0004 /* RoutePlanningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1FR0004 /* RoutePlanningTests.swift */; };
-		E2EBF001 /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR001 /* MockURLProtocol.swift */; };
-		E2EBF002 /* MockAudioAlertSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR002 /* MockAudioAlertSpy.swift */; };
-		E2EBF003 /* LocationSequenceBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR003 /* LocationSequenceBuilder.swift */; };
-		E2EBF004 /* TrailTestFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR004 /* TrailTestFixtures.swift */; };
-		E2EBF005 /* Tier1_FeatureCoverageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR005 /* Tier1_FeatureCoverageTests.swift */; };
-		E2EBF006 /* Tier2_BoundaryCornerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR006 /* Tier2_BoundaryCornerTests.swift */; };
-		E2EBF007 /* Tier3_CrossFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR007 /* Tier3_CrossFeatureTests.swift */; };
-		E2EBF008 /* Tier4_RealWorldWorkloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2EFR008 /* Tier4_RealWorldWorkloadTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,40 +67,51 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		01ED0AA511BFA10DFD6247E2 /* GPXParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPXParserTests.swift; sourceTree = "<group>"; };
+		10BCA955121E14F2B7245EB7 /* TrailOverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailOverlayManager.swift; sourceTree = "<group>"; };
 		153ED26CBF26AD10CFB12A55 /* NavigationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationViewModel.swift; sourceTree = "<group>"; };
+		16FF0A5D5E4D203333459E5F /* RoutePlanningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlanningTests.swift; sourceTree = "<group>"; };
+		1728D0BE019AC3D949BC63EF /* Tier2_BoundaryCornerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tier2_BoundaryCornerTests.swift; sourceTree = "<group>"; };
 		1805091007FB4DC4E1C3AD36 /* OfflineDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineDataManager.swift; sourceTree = "<group>"; };
 		186CAEA7EEF1766A5DA7B0C3 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		1FF23ED969788CF6C00FFB1D /* RegionalTrailsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalTrailsSheet.swift; sourceTree = "<group>"; };
 		20EA830837D02B303BC7AAB0 /* RoutingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingService.swift; sourceTree = "<group>"; };
 		22AF1F83F8468EDA4EA0B062 /* RemediationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemediationTests.swift; sourceTree = "<group>"; };
 		3636A0804871279E5E42232D /* valhalla.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = valhalla.json; sourceTree = "<group>"; };
+		37C88DC9B97FB3B7C9DEAA7C /* TrailTestFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailTestFixtures.swift; sourceTree = "<group>"; };
 		4B11291E84E5D96F67EDD6FD /* MyOfflineMapAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MyOfflineMapAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5521EE1424ECB62E9950DBC7 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		566391CD582EC01A790D0BD8 /* Tier3_CrossFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tier3_CrossFeatureTests.swift; sourceTree = "<group>"; };
 		57C61E553A49403BD1A43EC9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5B8061DC75B4A9A171F024C9 /* Tier5_AdversarialHardeningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tier5_AdversarialHardeningTests.swift; sourceTree = "<group>"; };
+		5EE7902DB714BC66F23519C7 /* GPXModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPXModels.swift; sourceTree = "<group>"; };
+		5F2E3E37F4B02E9E59E2B2A4 /* RegionalTrailDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalTrailDownloader.swift; sourceTree = "<group>"; };
+		6435AB3DC1019A7443C49953 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
 		67C1C59C7C8FB5E65096D971 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		6904B7A77BBDB455A0AABC52 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6F95FC02A45A0949367E5012 /* DirectionsBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionsBarView.swift; sourceTree = "<group>"; };
+		722C4CF63EBF1F0DB8EA0E43 /* LocationSequenceBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSequenceBuilder.swift; sourceTree = "<group>"; };
+		738E52AF8323B7E23DD2589A /* TrailNavigationHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailNavigationHUD.swift; sourceTree = "<group>"; };
 		74D8DE2C6F784D142BCFE0B7 /* style.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = style.json; sourceTree = "<group>"; };
+		79BA0ED0048BBBFCA72CD387 /* RouteEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteEndpoint.swift; sourceTree = "<group>"; };
+		829BFAAB27B83ACD69017C90 /* Tier4_RealWorldWorkloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tier4_RealWorldWorkloadTests.swift; sourceTree = "<group>"; };
+		9A5A3832226A84270EC83643 /* TrailDownloaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDownloaderTests.swift; sourceTree = "<group>"; };
+		9E3D573D379FEE415B52D16E /* TrailListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailListView.swift; sourceTree = "<group>"; };
+		A246997111795BE8E9E79511 /* TrailNavigatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailNavigatorTests.swift; sourceTree = "<group>"; };
+		B3F82704F2A0E229D8F7C062 /* Tier1_FeatureCoverageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tier1_FeatureCoverageTests.swift; sourceTree = "<group>"; };
 		C5410B8020863F00899978A0 /* SearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchService.swift; sourceTree = "<group>"; };
+		C693D85E215A6E4BB2F6569D /* ElevationProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationProfileView.swift; sourceTree = "<group>"; };
+		D384A5D1B061EFB6637EDD54 /* MockAudioAlertSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAudioAlertSpy.swift; sourceTree = "<group>"; };
+		D822BF375AB366D2D5651C4B /* TrailAudioAlertService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailAudioAlertService.swift; sourceTree = "<group>"; };
 		DB00E630BBAC19EC3EE7B49C /* MyOfflineMapAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyOfflineMapAppTests.swift; sourceTree = "<group>"; };
+		DE55BED76BD8801A9896B7C9 /* GeoJSONConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoJSONConverter.swift; sourceTree = "<group>"; };
+		E4B63034CD6DEF9367268DC9 /* RoutePreviewHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePreviewHUD.swift; sourceTree = "<group>"; };
 		E73B6400BE26C024B3A94B1B /* MyOfflineMapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyOfflineMapApp.swift; sourceTree = "<group>"; };
+		F163109A1C24CE1A1800940E /* TrailNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailNavigator.swift; sourceTree = "<group>"; };
 		F2D63B995C4023B1448740A9 /* MyOfflineMapApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MyOfflineMapApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3DF6D268BA8110CABAEE19A /* TrailManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailManager.swift; sourceTree = "<group>"; };
 		F786A07CFD41403368A3F6B6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		M2FR0001 /* GeoJSONConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/GeoJSONConverter.swift; sourceTree = "<group>"; };
-		M2FR0002 /* RegionalTrailDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/RegionalTrailDownloader.swift; sourceTree = "<group>"; };
-		M2FR0003 /* TrailOverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/TrailOverlayManager.swift; sourceTree = "<group>"; };
-		M2FR0004 /* RegionalTrailsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/RegionalTrailsSheet.swift; sourceTree = "<group>"; };
-		M2FR0005 /* TrailDownloaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDownloaderTests.swift; sourceTree = "<group>"; };
-		M1FR0001 /* RouteEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/RouteEndpoint.swift; sourceTree = "<group>"; };
-		M1FR0002 /* RoutePreviewHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/RoutePreviewHUD.swift; sourceTree = "<group>"; };
-		M1FR0003 /* DirectionsBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DirectionsBarView.swift; sourceTree = "<group>"; };
-		M1FR0004 /* RoutePlanningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlanningTests.swift; sourceTree = "<group>"; };
-		E2EFR001 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Harness/MockURLProtocol.swift; sourceTree = "<group>"; };
-		E2EFR002 /* MockAudioAlertSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Harness/MockAudioAlertSpy.swift; sourceTree = "<group>"; };
-		E2EFR003 /* LocationSequenceBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Harness/LocationSequenceBuilder.swift; sourceTree = "<group>"; };
-		E2EFR004 /* TrailTestFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Harness/TrailTestFixtures.swift; sourceTree = "<group>"; };
-		E2EFR005 /* Tier1_FeatureCoverageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Tiers/Tier1_FeatureCoverageTests.swift; sourceTree = "<group>"; };
-		E2EFR006 /* Tier2_BoundaryCornerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Tiers/Tier2_BoundaryCornerTests.swift; sourceTree = "<group>"; };
-		E2EFR007 /* Tier3_CrossFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Tiers/Tier3_CrossFeatureTests.swift; sourceTree = "<group>"; };
-		E2EFR008 /* Tier4_RealWorldWorkloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = E2E/Tiers/Tier4_RealWorldWorkloadTests.swift; sourceTree = "<group>"; };
+		F8F14064440AB8B569A5196E /* GPXParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPXParser.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +129,52 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		16ECDB686CBF813B2D673F61 /* E2E */ = {
+			isa = PBXGroup;
+			children = (
+				222C0D017721463519FD23E4 /* Harness */,
+				2D319256E1202A27BDC0A0FA /* Tiers */,
+			);
+			path = E2E;
+			sourceTree = "<group>";
+		};
+		222C0D017721463519FD23E4 /* Harness */ = {
+			isa = PBXGroup;
+			children = (
+				722C4CF63EBF1F0DB8EA0E43 /* LocationSequenceBuilder.swift */,
+				D384A5D1B061EFB6637EDD54 /* MockAudioAlertSpy.swift */,
+				6435AB3DC1019A7443C49953 /* MockURLProtocol.swift */,
+				37C88DC9B97FB3B7C9DEAA7C /* TrailTestFixtures.swift */,
+			);
+			path = Harness;
+			sourceTree = "<group>";
+		};
+		2D319256E1202A27BDC0A0FA /* Tiers */ = {
+			isa = PBXGroup;
+			children = (
+				B3F82704F2A0E229D8F7C062 /* Tier1_FeatureCoverageTests.swift */,
+				1728D0BE019AC3D949BC63EF /* Tier2_BoundaryCornerTests.swift */,
+				566391CD582EC01A790D0BD8 /* Tier3_CrossFeatureTests.swift */,
+				829BFAAB27B83ACD69017C90 /* Tier4_RealWorldWorkloadTests.swift */,
+				5B8061DC75B4A9A171F024C9 /* Tier5_AdversarialHardeningTests.swift */,
+			);
+			path = Tiers;
+			sourceTree = "<group>";
+		};
+		7ACD2D7E25E80BD67F88A02E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				DE55BED76BD8801A9896B7C9 /* GeoJSONConverter.swift */,
+				F8F14064440AB8B569A5196E /* GPXParser.swift */,
+				5F2E3E37F4B02E9E59E2B2A4 /* RegionalTrailDownloader.swift */,
+				D822BF375AB366D2D5651C4B /* TrailAudioAlertService.swift */,
+				F3DF6D268BA8110CABAEE19A /* TrailManager.swift */,
+				F163109A1C24CE1A1800940E /* TrailNavigator.swift */,
+				10BCA955121E14F2B7245EB7 /* TrailOverlayManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 		8FBEB3D2F6B89A918DF6B44E /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -119,18 +187,13 @@
 		9C9516769F11C879A316736C /* MyOfflineMapAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				01ED0AA511BFA10DFD6247E2 /* GPXParserTests.swift */,
 				DB00E630BBAC19EC3EE7B49C /* MyOfflineMapAppTests.swift */,
 				22AF1F83F8468EDA4EA0B062 /* RemediationTests.swift */,
-				M2FR0005 /* TrailDownloaderTests.swift */,
-				M1FR0004 /* RoutePlanningTests.swift */,
-				E2EFR001 /* MockURLProtocol.swift */,
-				E2EFR002 /* MockAudioAlertSpy.swift */,
-				E2EFR003 /* LocationSequenceBuilder.swift */,
-				E2EFR004 /* TrailTestFixtures.swift */,
-				E2EFR005 /* Tier1_FeatureCoverageTests.swift */,
-				E2EFR006 /* Tier2_BoundaryCornerTests.swift */,
-				E2EFR007 /* Tier3_CrossFeatureTests.swift */,
-				E2EFR008 /* Tier4_RealWorldWorkloadTests.swift */,
+				16FF0A5D5E4D203333459E5F /* RoutePlanningTests.swift */,
+				9A5A3832226A84270EC83643 /* TrailDownloaderTests.swift */,
+				A246997111795BE8E9E79511 /* TrailNavigatorTests.swift */,
+				16ECDB686CBF813B2D673F61 /* E2E */,
 			);
 			name = MyOfflineMapAppTests;
 			path = Tests/MyOfflineMapAppTests;
@@ -146,6 +209,28 @@
 			);
 			sourceTree = "<group>";
 		};
+		CD59359FBE4492D2BD1D7D20 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6F95FC02A45A0949367E5012 /* DirectionsBarView.swift */,
+				C693D85E215A6E4BB2F6569D /* ElevationProfileView.swift */,
+				1FF23ED969788CF6C00FFB1D /* RegionalTrailsSheet.swift */,
+				E4B63034CD6DEF9367268DC9 /* RoutePreviewHUD.swift */,
+				9E3D573D379FEE415B52D16E /* TrailListView.swift */,
+				738E52AF8323B7E23DD2589A /* TrailNavigationHUD.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CEFBD7297E924A0176C02419 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5EE7902DB714BC66F23519C7 /* GPXModels.swift */,
+				79BA0ED0048BBBFCA72CD387 /* RouteEndpoint.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		E7069518B6C054EC39CE77A3 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
@@ -157,13 +242,9 @@
 				1805091007FB4DC4E1C3AD36 /* OfflineDataManager.swift */,
 				20EA830837D02B303BC7AAB0 /* RoutingService.swift */,
 				C5410B8020863F00899978A0 /* SearchService.swift */,
-				M2FR0001 /* GeoJSONConverter.swift */,
-				M2FR0002 /* RegionalTrailDownloader.swift */,
-				M2FR0003 /* TrailOverlayManager.swift */,
-				M2FR0004 /* RegionalTrailsSheet.swift */,
-				M1FR0001 /* RouteEndpoint.swift */,
-				M1FR0002 /* RoutePreviewHUD.swift */,
-				M1FR0003 /* DirectionsBarView.swift */,
+				CEFBD7297E924A0176C02419 /* Models */,
+				7ACD2D7E25E80BD67F88A02E /* Services */,
+				CD59359FBE4492D2BD1D7D20 /* Views */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -288,20 +369,28 @@
 			buildActionMask = 2147483647;
 			files = (
 				FE2B65D4BD569E3144DB115C /* ContentView.swift in Sources */,
+				23C51F4A9CBE827731D32D19 /* DirectionsBarView.swift in Sources */,
+				19FE13B675E4D577C9EDA925 /* ElevationProfileView.swift in Sources */,
+				64590052A436E995310B6A23 /* GPXModels.swift in Sources */,
+				1479A827D2E6590A1F030DB1 /* GPXParser.swift in Sources */,
+				99C10A26C211A0BD6FAE6B4F /* GeoJSONConverter.swift in Sources */,
 				B964D7962C2E3437D1A08087 /* LocationManager.swift in Sources */,
 				B0A565CD5585E55547C33037 /* MapView.swift in Sources */,
 				58F7A1FB3ACB538936C8E39C /* MyOfflineMapApp.swift in Sources */,
 				B832C3190B861273E29C1031 /* NavigationViewModel.swift in Sources */,
 				3D04CF037DA1F52D649FC8DC /* OfflineDataManager.swift in Sources */,
+				2AD8926CC8996408268735C0 /* RegionalTrailDownloader.swift in Sources */,
+				F92F07840484410625902C08 /* RegionalTrailsSheet.swift in Sources */,
+				24EFDA78593125681C16E082 /* RouteEndpoint.swift in Sources */,
+				F104C0F7B9E670CCBE2AA828 /* RoutePreviewHUD.swift in Sources */,
 				C63EB958E98FF723F2C61DD6 /* RoutingService.swift in Sources */,
 				227D6C3FB9CBF6541AB99CBD /* SearchService.swift in Sources */,
-				M2BF0001 /* GeoJSONConverter.swift in Sources */,
-				M2BF0002 /* RegionalTrailDownloader.swift in Sources */,
-				M2BF0003 /* TrailOverlayManager.swift in Sources */,
-				M2BF0004 /* RegionalTrailsSheet.swift in Sources */,
-				M1BF0001 /* RouteEndpoint.swift in Sources */,
-				M1BF0002 /* RoutePreviewHUD.swift in Sources */,
-				M1BF0003 /* DirectionsBarView.swift in Sources */,
+				625001CA43540C0553F08591 /* TrailAudioAlertService.swift in Sources */,
+				E8C5E39C8824FCE3137F917D /* TrailListView.swift in Sources */,
+				AA16D50E7B667575769B7CE2 /* TrailManager.swift in Sources */,
+				1F354B9B7E3A3E0CB1B94274 /* TrailNavigationHUD.swift in Sources */,
+				E9923609168138DF1F1C1FFE /* TrailNavigator.swift in Sources */,
+				B41847EC0417AD30EF458CC7 /* TrailOverlayManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -309,18 +398,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5220ED61197396A6521F5BCC /* GPXParserTests.swift in Sources */,
+				AA0363B7B1706D43C37A27BB /* LocationSequenceBuilder.swift in Sources */,
+				7313D48097AA5F2B48C24D67 /* MockAudioAlertSpy.swift in Sources */,
+				719B88965876DD3C51B45E0D /* MockURLProtocol.swift in Sources */,
 				64D453D025D733B298A3C7A9 /* MyOfflineMapAppTests.swift in Sources */,
 				5F13620587CDA7807A9A21EE /* RemediationTests.swift in Sources */,
-				M2BF0005 /* TrailDownloaderTests.swift in Sources */,
-				M1BF0004 /* RoutePlanningTests.swift in Sources */,
-				E2EBF001 /* MockURLProtocol.swift in Sources */,
-				E2EBF002 /* MockAudioAlertSpy.swift in Sources */,
-				E2EBF003 /* LocationSequenceBuilder.swift in Sources */,
-				E2EBF004 /* TrailTestFixtures.swift in Sources */,
-				E2EBF005 /* Tier1_FeatureCoverageTests.swift in Sources */,
-				E2EBF006 /* Tier2_BoundaryCornerTests.swift in Sources */,
-				E2EBF007 /* Tier3_CrossFeatureTests.swift in Sources */,
-				E2EBF008 /* Tier4_RealWorldWorkloadTests.swift in Sources */,
+				D3C54AC2558D0314808A5FD9 /* RoutePlanningTests.swift in Sources */,
+				31E3DA3E7D79409C52A23DB0 /* Tier1_FeatureCoverageTests.swift in Sources */,
+				4F4FD7278AF000C489CB915C /* Tier2_BoundaryCornerTests.swift in Sources */,
+				C26FCAF5AE5E0C2CBEAD726B /* Tier3_CrossFeatureTests.swift in Sources */,
+				1DAA072AEAFC0B709D0E589C /* Tier4_RealWorldWorkloadTests.swift in Sources */,
+				5DA4E7C4D8B4837ED3E446B2 /* Tier5_AdversarialHardeningTests.swift in Sources */,
+				DDB35F73AEB4645F45A88C6F /* TrailDownloaderTests.swift in Sources */,
+				3C653AEB143EEA555F6FD295 /* TrailNavigatorTests.swift in Sources */,
+				A0EC39E2F3CD4099AEE14126 /* TrailTestFixtures.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

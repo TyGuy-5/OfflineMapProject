@@ -13,6 +13,12 @@ public struct MapView: UIViewRepresentable {
     public let simulatedHeading: Double?
     public let isNavigating: Bool
     public let mapStyleName: String
+    public var originCoordinate: CLLocationCoordinate2D? = nil
+    public var originTitle: String? = nil
+    public var showTrails: Bool = true
+    public var downloadedTrailURLs: [URL] = []
+    public var activeGPXTrack: GPXTrack? = nil
+    public var onVisibleBoundsChanged: ((MLNCoordinateBounds) -> Void)? = nil
     public let onMapTap: (() -> Void)?
     public let onLongPressCoordinate: ((CLLocationCoordinate2D) -> Void)?
 
@@ -27,6 +33,12 @@ public struct MapView: UIViewRepresentable {
         simulatedHeading: Double?,
         isNavigating: Bool,
         mapStyleName: String,
+        originCoordinate: CLLocationCoordinate2D? = nil,
+        originTitle: String? = nil,
+        showTrails: Bool = true,
+        downloadedTrailURLs: [URL] = [],
+        activeGPXTrack: GPXTrack? = nil,
+        onVisibleBoundsChanged: ((MLNCoordinateBounds) -> Void)? = nil,
         onMapTap: (() -> Void)? = nil,
         onLongPressCoordinate: ((CLLocationCoordinate2D) -> Void)? = nil
     ) {
@@ -40,6 +52,12 @@ public struct MapView: UIViewRepresentable {
         self.simulatedHeading = simulatedHeading
         self.isNavigating = isNavigating
         self.mapStyleName = mapStyleName
+        self.originCoordinate = originCoordinate
+        self.originTitle = originTitle
+        self.showTrails = showTrails
+        self.downloadedTrailURLs = downloadedTrailURLs
+        self.activeGPXTrack = activeGPXTrack
+        self.onVisibleBoundsChanged = onVisibleBoundsChanged
         self.onMapTap = onMapTap
         self.onLongPressCoordinate = onLongPressCoordinate
     }
@@ -183,6 +201,47 @@ public struct MapView: UIViewRepresentable {
         } else {
             coordinator.removeCarAnnotation(from: uiView)
         }
+
+        // Origin Pin (Custom starting location)
+        if let origCoord = originCoordinate {
+            let coordChanged = coordinator.lastOriginCoordinate == nil ||
+                abs(coordinator.lastOriginCoordinate!.latitude - origCoord.latitude) > 0.00001 ||
+                abs(coordinator.lastOriginCoordinate!.longitude - origCoord.longitude) > 0.00001
+            if coordChanged {
+                coordinator.lastOriginCoordinate = origCoord
+                coordinator.updateOriginAnnotation(on: uiView, coordinate: origCoord, title: originTitle ?? "Origin")
+            }
+        } else if coordinator.lastOriginCoordinate != nil {
+            coordinator.lastOriginCoordinate = nil
+            coordinator.removeOriginAnnotation(from: uiView)
+        }
+
+        // Offline Regional Trails & GPX Overlay
+        if coordinator.isStyleLoaded, let style = uiView.style {
+            if showTrails != coordinator.lastShowTrails || downloadedTrailURLs != coordinator.lastDownloadedTrailURLs {
+                coordinator.lastShowTrails = showTrails
+                coordinator.lastDownloadedTrailURLs = downloadedTrailURLs
+                if showTrails {
+                    TrailOverlayManager.shared.applyBasemapTrailRestylingSafeguard(to: style)
+                    TrailOverlayManager.shared.applyTrailOverlay(to: style, geoJSONURLs: downloadedTrailURLs)
+                } else {
+                    TrailOverlayManager.shared.removeTrailOverlay(from: style)
+                }
+            }
+        }
+
+        // Active GPX Track Polyline
+        if let gpxTrack = activeGPXTrack {
+            let trackChanged = coordinator.lastActiveGPXTrackId != gpxTrack.id
+            if trackChanged {
+                coordinator.lastActiveGPXTrackId = gpxTrack.id
+                let coords = gpxTrack.coordinates
+                coordinator.drawActiveGPXTrail(on: uiView, coordinates: coords)
+            }
+        } else if coordinator.lastActiveGPXTrackId != nil {
+            coordinator.lastActiveGPXTrackId = nil
+            coordinator.clearActiveGPXTrail(on: uiView)
+        }
     }
 
     @MainActor
@@ -197,6 +256,11 @@ public struct MapView: UIViewRepresentable {
         var lastRouteCoordinates: [CLLocationCoordinate2D]?
         var destinationAnnotation: MLNPointAnnotation?
         var carAnnotation: MLNPointAnnotation?
+        var originAnnotation: MLNPointAnnotation?
+        var lastOriginCoordinate: CLLocationCoordinate2D?
+        var lastShowTrails: Bool = true
+        var lastDownloadedTrailURLs: [URL] = []
+        var lastActiveGPXTrackId: String? = nil
 
         init(_ parent: MapView) {
             self.parent = parent
@@ -291,9 +355,80 @@ public struct MapView: UIViewRepresentable {
         public func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
             isStyleLoaded = true
             print("MapView: Style finished loading.")
+            if parent.showTrails {
+                TrailOverlayManager.shared.applyBasemapTrailRestylingSafeguard(to: style)
+            }
+            if !parent.downloadedTrailURLs.isEmpty {
+                TrailOverlayManager.shared.applyTrailOverlay(to: style, geoJSONURLs: parent.downloadedTrailURLs)
+            }
+            if let activeGPX = parent.activeGPXTrack {
+                drawActiveGPXTrail(on: mapView, coordinates: activeGPX.coordinates)
+            }
             if let pending = pendingRoute {
                 drawRoute(on: mapView, coordinates: pending)
                 pendingRoute = nil
+            }
+        }
+
+        public func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
+            parent.onVisibleBoundsChanged?(mapView.visibleCoordinateBounds)
+        }
+
+        func updateOriginAnnotation(on mapView: MLNMapView, coordinate: CLLocationCoordinate2D, title: String?) {
+            removeOriginAnnotation(from: mapView)
+            let annotation = MLNPointAnnotation()
+            annotation.coordinate = coordinate
+            annotation.title = title ?? "Origin"
+            mapView.addAnnotation(annotation)
+            originAnnotation = annotation
+        }
+
+        func removeOriginAnnotation(from mapView: MLNMapView) {
+            if let existing = originAnnotation {
+                mapView.removeAnnotation(existing)
+                originAnnotation = nil
+            }
+        }
+
+        func drawActiveGPXTrail(on mapView: MLNMapView, coordinates: [CLLocationCoordinate2D]) {
+            clearActiveGPXTrail(on: mapView)
+            guard !coordinates.isEmpty, let style = mapView.style, isStyleLoaded else { return }
+
+            var coords = coordinates
+            let polyline = MLNPolyline(coordinates: &coords, count: UInt(coords.count))
+            let source = MLNShapeSource(identifier: "active-gpx-source", shape: polyline, options: nil)
+            style.addSource(source)
+
+            let casingLayer = MLNLineStyleLayer(identifier: "active-gpx-casing", source: source)
+            casingLayer.lineColor = NSExpression(forConstantValue: UIColor.black.withAlphaComponent(0.7))
+            casingLayer.lineWidth = NSExpression(forConstantValue: 7.0)
+            casingLayer.lineCap = NSExpression(forConstantValue: "round")
+            casingLayer.lineJoin = NSExpression(forConstantValue: "round")
+            style.addLayer(casingLayer)
+
+            let layer = MLNLineStyleLayer(identifier: "active-gpx-line", source: source)
+            layer.lineColor = NSExpression(forConstantValue: TrailOverlayManager.trailOrangeColor)
+            layer.lineWidth = NSExpression(forConstantValue: 4.5)
+            layer.lineCap = NSExpression(forConstantValue: "round")
+            layer.lineJoin = NSExpression(forConstantValue: "round")
+            style.addLayer(layer)
+
+            if coords.count >= 2 {
+                let insets = UIEdgeInsets(top: 120, left: 40, bottom: 260, right: 40)
+                mapView.setVisibleCoordinateBounds(polyline.overlayBounds, edgePadding: insets, animated: true)
+            }
+        }
+
+        func clearActiveGPXTrail(on mapView: MLNMapView) {
+            guard let style = mapView.style, isStyleLoaded else { return }
+            if let layer = style.layer(withIdentifier: "active-gpx-line") {
+                style.removeLayer(layer)
+            }
+            if let casing = style.layer(withIdentifier: "active-gpx-casing") {
+                style.removeLayer(casing)
+            }
+            if let source = style.source(withIdentifier: "active-gpx-source") {
+                style.removeSource(source)
             }
         }
 
@@ -395,6 +530,21 @@ public struct MapView: UIViewRepresentable {
         }
 
         public func mapView(_ mapView: MLNMapView, imageFor annotation: MLNAnnotation) -> MLNAnnotationImage? {
+            if annotation === originAnnotation || annotation.title == "Origin" || annotation.title == parent.originTitle {
+                let identifier = "origin-start-pin"
+                if let existing = mapView.dequeueReusableAnnotationImage(withIdentifier: identifier) {
+                    return existing
+                }
+                let renderer = UIGraphicsImageRenderer(size: CGSize(width: 32, height: 32))
+                let image = renderer.image { ctx in
+                    let cgCtx = ctx.cgContext
+                    cgCtx.setFillColor(UIColor.white.cgColor)
+                    cgCtx.fillEllipse(in: CGRect(x: 2, y: 2, width: 28, height: 28))
+                    cgCtx.setFillColor(UIColor(red: 0.15, green: 0.68, blue: 0.38, alpha: 1.0).cgColor)
+                    cgCtx.fillEllipse(in: CGRect(x: 5, y: 5, width: 22, height: 22))
+                }
+                return MLNAnnotationImage(image: image, reuseIdentifier: identifier)
+            }
             if annotation === carAnnotation || annotation.title == "Current Position" {
                 let identifier = "navigation-vehicle-arrow"
                 if let existing = mapView.dequeueReusableAnnotationImage(withIdentifier: identifier) {

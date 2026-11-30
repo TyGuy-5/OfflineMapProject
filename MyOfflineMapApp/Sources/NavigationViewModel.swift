@@ -21,6 +21,11 @@ public enum MapAppMode: Equatable, Sendable {
     case navigation
 }
 
+public enum SearchFieldFocus: Equatable, Sendable {
+    case origin
+    case destination
+}
+
 @MainActor
 public final class NavigationViewModel: ObservableObject {
 
@@ -28,6 +33,9 @@ public final class NavigationViewModel: ObservableObject {
     public let locationManager: LocationManager
     public let searchService: SearchService
     public let routingService: RoutingService
+    public let trailManager: TrailManager
+    public let trailNavigator: TrailNavigator
+    public let regionalDownloader: RegionalTrailDownloader
 
     // MARK: - Navigation Mode State
     @Published public var appMode: MapAppMode = .explore
@@ -36,6 +44,35 @@ public final class NavigationViewModel: ObservableObject {
     @Published public var selectedTravelMode: String = "auto"
     @Published public var showStepsSheet: Bool = false
     @Published public var isHudMode: Bool = false
+
+    // MARK: - Origin & Two-Field Routing State
+    @Published public var originPlace: SearchResult? = nil // nil = "Current Location"
+    @Published public var originText: String = "Current Location"
+    @Published public var activeSearchField: SearchFieldFocus = .destination
+
+    public var resolvedOriginCoordinate: CLLocationCoordinate2D {
+        if let origin = originPlace {
+            return CLLocationCoordinate2D(latitude: origin.lat, longitude: origin.lon)
+        }
+        return effectiveUserCoordinate
+    }
+
+    public var isOriginCurrentLocation: Bool {
+        originPlace == nil
+    }
+
+    public var isRemoteOrigin: Bool {
+        guard let origin = originPlace else { return false }
+        let startLoc = CLLocation(latitude: origin.lat, longitude: origin.lon)
+        let userLoc = CLLocation(latitude: effectiveUserCoordinate.latitude, longitude: effectiveUserCoordinate.longitude)
+        return userLoc.distance(from: startLoc) > 200.0
+    }
+
+    // MARK: - Trail Navigation & Overlays State
+    @Published public var isTrailsEnabled: Bool = true
+    @Published public var activeTrailTrack: GPXTrack? = nil
+    @Published public var showTrailListSheet: Bool = false
+    @Published public var showRegionalTrailsSheet: Bool = false
 
     // MARK: - Persisted User Preferences (AppStorage / CA92.1)
     @AppStorage("useMetric") public var useMetric: Bool = false {
@@ -109,11 +146,18 @@ public final class NavigationViewModel: ObservableObject {
     public init(
         locationManager: LocationManager? = nil,
         searchService: SearchService? = nil,
-        routingService: RoutingService? = nil
+        routingService: RoutingService? = nil,
+        trailManager: TrailManager? = nil,
+        trailNavigator: TrailNavigator? = nil,
+        regionalDownloader: RegionalTrailDownloader? = nil
     ) {
-        self.locationManager = locationManager ?? LocationManager()
+        let loc = locationManager ?? LocationManager.shared
+        self.locationManager = loc
         self.searchService = searchService ?? SearchService()
         self.routingService = routingService ?? RoutingService()
+        self.trailManager = trailManager ?? TrailManager(autoScan: true)
+        self.trailNavigator = trailNavigator ?? TrailNavigator(audioAlertService: TrailAudioAlertService(), locationManager: loc)
+        self.regionalDownloader = regionalDownloader ?? RegionalTrailDownloader()
 
         // Sync initial persisted audio mute preference to routing service
         self.routingService.isVoiceMuted = self.isVoiceMuted
@@ -244,6 +288,11 @@ public final class NavigationViewModel: ObservableObject {
 
         // Step progression along route maneuvers & live countdown telemetry
         updateCurrentStepForLiveLocation(location.coordinate, in: details)
+
+        // When originPlace != nil (planning a route between two remote points), disable live off-route GPS rerouting
+        if isRemoteOrigin {
+            return
+        }
 
         // Off-route check with in-progress guard and exponential backoff on failures
         guard !isRecalculating else { return }
@@ -405,6 +454,7 @@ public final class NavigationViewModel: ObservableObject {
 
     public func recalculateActiveRoute(to dest: CLLocationCoordinate2D) {
         guard isNavigating && !isRecalculating else { return }
+        if isRemoteOrigin { return }
         isRecalculating = true
         let start = effectiveUserCoordinate
         let travelMode = selectedTravelMode
@@ -493,7 +543,17 @@ public final class NavigationViewModel: ObservableObject {
             searchTask = Task.detached(priority: .userInitiated) {
                 try? await Task.sleep(nanoseconds: 180_000_000)
                 if Task.isCancelled { return }
-                let results = await searcher.searchAsync(query: trimmed, userLocation: userLoc)
+                var results = await searcher.searchAsync(query: trimmed, userLocation: userLoc)
+                // If coordinate query, prepend parsed coordinate result
+                if let coord = searcher.parseCoordinates(query: trimmed) {
+                    let coordResult = SearchResult(
+                        id: 0,
+                        name: String(format: "Location (%.4f, %.4f)", coord.latitude, coord.longitude),
+                        lat: coord.latitude,
+                        lon: coord.longitude
+                    )
+                    results.insert(coordResult, at: 0)
+                }
                 if !Task.isCancelled {
                     await MainActor.run {
                         self.searchResults = results
@@ -522,6 +582,10 @@ public final class NavigationViewModel: ObservableObject {
         #if canImport(UIKit)
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         #endif
+        if activeSearchField == .origin {
+            selectOriginPlace(place)
+            return
+        }
         if destinationText != place.name {
             isProgrammaticTextChange = true
         }
@@ -532,9 +596,70 @@ public final class NavigationViewModel: ObservableObject {
         appMode = .placeDetail
     }
 
+    public func selectOriginPlace(_ place: SearchResult) {
+        #if canImport(UIKit)
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        #endif
+        originPlace = place
+        originText = place.name
+        searchResults = []
+        if let dest = selectedPlace {
+            calculateRouteTo(dest)
+        } else {
+            appMode = .explore
+        }
+    }
+
+    public func resetOriginToCurrentLocation() {
+        originPlace = nil
+        originText = "Current Location"
+        if let dest = selectedPlace {
+            calculateRouteTo(dest)
+        }
+    }
+
+    public func swapOriginAndDestination() {
+        let currentDest = selectedPlace
+        let currentOrigin = originPlace
+
+        let newDest: SearchResult?
+        if let origin = currentOrigin {
+            newDest = origin
+        } else {
+            // nil origin = Current Location -> convert to SearchResult at effectiveUserCoordinate
+            newDest = SearchResult(
+                id: Int64(Date().timeIntervalSince1970),
+                name: "Current Location",
+                lat: effectiveUserCoordinate.latitude,
+                lon: effectiveUserCoordinate.longitude
+            )
+        }
+
+        originPlace = currentDest
+        originText = currentDest?.name ?? "Current Location"
+
+        if let dest = newDest {
+            selectPlace(dest)
+            calculateRouteTo(dest)
+        }
+    }
+
+    // MARK: - Trail Navigation Lifecycle Actions
+    public func startTrailNavigation(track: GPXTrack) {
+        activeTrailTrack = track
+        locationManager.setTrailNavigationActive(true)
+        trailNavigator.startNavigation(track: track)
+    }
+
+    public func stopTrailNavigation() {
+        activeTrailTrack = nil
+        trailNavigator.stopNavigation()
+        locationManager.setTrailNavigationActive(false)
+    }
+
     public func calculateRouteTo(_ place: SearchResult, completion: (@MainActor @Sendable () -> Void)? = nil) {
         let dest = CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon)
-        let start = effectiveUserCoordinate
+        let start = resolvedOriginCoordinate
         let travelMode = selectedTravelMode
         let metric = useMetric
         let reqId = UUID()
